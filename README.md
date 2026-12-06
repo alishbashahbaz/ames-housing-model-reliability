@@ -4,6 +4,8 @@
 This project investigates real residential property sales from Ames, Iowa, USA.
 The focus is not only on prediction accuracy, but on data quality, validation and the conditions under which a linear regression model becomes unreliable.
 
+**Full research report:** [REPORT.md](REPORT.md)
+
 ## Problem Statement
 Predicting house prices is challenging because property values depend on multiple characteristics, such as location, size, age, and condition.
 
@@ -41,18 +43,20 @@ To reproduce the analysis:
 3. Select **Restart**, then **Run All**. The notebook should run from top to bottom without errors.
 
 **Note on loading:** the CSV is read with `keep_default_na=False` and `na_values=["NA", ""]`, because the default settings convert the valid category "None" in `Mas.Vnr.Type` into missing values. See the Data Loading Note in the notebook.
+
 ## Repository Structure
 
     ames-housing-model-reliability/
-    ├── data/raw/ ...
+    ├── data/raw/                                     # raw data (not tracked by Git)
     ├── notebooks/
-    │   ├── 01_dataset_audit.ipynb ...
-    │   ├── 02_statistical_analysis.ipynb ...
-    │   ├── 03_regression_model.ipynb ...
-    │   └── 04_validation_and_final_evaluation.ipynb ...   ← new
+    │   ├── 01_dataset_audit.ipynb                    # Part 1: data audit, SQL and exploratory figures
+    │   ├── 02_statistical_analysis.ipynb             # Part 2: statistics, correlation, uncertainty, tests
+    │   ├── 03_regression_model.ipynb                 # Part 3: baseline, linear regression, residuals, sensitivity
+    │   └── 04_validation_and_final_evaluation.ipynb  # Part 4: cross-validation, improvements, final test
     ├── .gitignore
     ├── README.md
-    └── REPORT.md ...                                     ← new
+    └── REPORT.md                                     # final research report
+
 ## Week 1 Findings (Data Audit and Exploration)
 - **Loading error corrected:** default CSV settings turned 1,752 valid "None" values into missing values; correcting this reduced total missing cells from 15,749 to 13,997 (5.83%).
 - **Missingness is variable-specific:** missing pool and most garage values mean the feature is absent; two garage records are genuinely incomplete.
@@ -70,13 +74,14 @@ To reproduce the analysis:
 - **Uncertainty:** average prices are estimated precisely, but individual prices vary widely, so individual predictions will be much less precise.
 - **Tests:** central air is associated with a much higher median price (confounded); no evidence of a price change after 2008.
 - **Eight predictors selected** for modelling, with documented reasons for inclusion and exclusion.
+
 ## Week 3 Findings (Linear Regression)
 - **Data split:** 64% training, 16% validation, 20% test (held out until Part 4); random seed 42.
 - **Performance (validation set):** multiple regression with 8 predictors: MAE $19,288, R² 0.853, compared with a baseline MAE of $52,288.
 - **Confounding visible in coefficients:** living area $107 → $44 per sq ft once quality and location are included.
 - **Where the model deteriorates:** errors grow with price (heteroscedasticity); cheapest properties have the largest percentage errors; top-quality properties are under-predicted (non-linearity).
 - **Sensitivity:** two unusual properties (0.1% of training data) change the living-area coefficient by about 18% but barely change prediction accuracy.
-**Full research report:** [REPORT.md](REPORT.md)
+
 ## Week 4 Findings (Validation and Final Evaluation)
 - **Cross-validation (5-fold):** final model MAE $19,926 ± 1,567; the single validation split in Part 3 was optimistic.
 - **Improvements:** treating overall quality as categorical reduced error in every fold; modelling log price failed badly under extrapolation (a $2.3 million prediction for a $160,000 property) and was rejected.
