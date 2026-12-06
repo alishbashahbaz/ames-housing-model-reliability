@@ -41,18 +41,18 @@ To reproduce the analysis:
 3. Select **Restart**, then **Run All**. The notebook should run from top to bottom without errors.
 
 **Note on loading:** the CSV is read with `keep_default_na=False` and `na_values=["NA", ""]`, because the default settings convert the valid category "None" in `Mas.Vnr.Type` into missing values. See the Data Loading Note in the notebook.
-
 ## Repository Structure
 
     ames-housing-model-reliability/
-    ├── data/raw/                          # raw data (not tracked by Git)
+    ├── data/raw/ ...
     ├── notebooks/
-    │   ├── 01_dataset_audit.ipynb         # Part 1: data audit, SQL and exploratory figures
-    │   ├── 02_statistical_analysis.ipynb  # Part 2: statistics, correlation, uncertainty, tests
-    │   └── 03_regression_model.ipynb      # Part 3: baseline, linear regression, residuals, sensitivity
+    │   ├── 01_dataset_audit.ipynb ...
+    │   ├── 02_statistical_analysis.ipynb ...
+    │   ├── 03_regression_model.ipynb ...
+    │   └── 04_validation_and_final_evaluation.ipynb ...   ← new
     ├── .gitignore
-    └── README.md
-
+    ├── README.md
+    └── REPORT.md ...                                     ← new
 ## Week 1 Findings (Data Audit and Exploration)
 - **Loading error corrected:** default CSV settings turned 1,752 valid "None" values into missing values; correcting this reduced total missing cells from 15,749 to 13,997 (5.83%).
 - **Missingness is variable-specific:** missing pool and most garage values mean the feature is absent; two garage records are genuinely incomplete.
@@ -76,12 +76,18 @@ To reproduce the analysis:
 - **Confounding visible in coefficients:** living area $107 → $44 per sq ft once quality and location are included.
 - **Where the model deteriorates:** errors grow with price (heteroscedasticity); cheapest properties have the largest percentage errors; top-quality properties are under-predicted (non-linearity).
 - **Sensitivity:** two unusual properties (0.1% of training data) change the living-area coefficient by about 18% but barely change prediction accuracy.
+**Full research report:** [REPORT.md](REPORT.md)
+## Week 4 Findings (Validation and Final Evaluation)
+- **Cross-validation (5-fold):** final model MAE $19,926 ± 1,567; the single validation split in Part 3 was optimistic.
+- **Improvements:** treating overall quality as categorical reduced error in every fold; modelling log price failed badly under extrapolation (a $2.3 million prediction for a $160,000 property) and was rejected.
+- **Final test (586 unseen properties, evaluated once):** MAE $20,051, R² 0.861, MAPE 10.9%, close to the cross-validated estimate.
+- **Reliability varies by property type:** about 10% error for typical properties, but much higher for very low- or high-quality properties, properties above 3,000 sq ft and some neighbourhoods.
 
 ## Current Progress
 - ✅ Week 1: data quality audit, SQL analysis, exploratory figures, cleaning-decisions log
 - ✅ Week 2: descriptive statistics, correlation, confounding, confidence intervals, hypothesis tests, predictor selection
 - ✅ Week 3: baseline, simple and multiple linear regression, residual analysis, sensitivity analysis
-- ⏳ Week 4: cross-validation, model improvements, final test evaluation and research report
+- ✅ Week 4: cross-validation, model improvements, subgroup error analysis, final test evaluation and research report
 
 ## Technologies
 Python, Pandas, NumPy, SciPy, Matplotlib, scikit-learn, SQLite, Jupyter, Git/GitHub.
