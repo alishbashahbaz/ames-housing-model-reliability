@@ -48,6 +48,7 @@ To reproduce the analysis:
 
     ames-housing-model-reliability/
     ├── data/raw/                                     # raw data (not tracked by Git)
+    ├── figures/                                      # key figures used in REPORT.md
     ├── notebooks/
     │   ├── 01_dataset_audit.ipynb                    # Part 1: data audit, SQL and exploratory figures
     │   ├── 02_statistical_analysis.ipynb             # Part 2: statistics, correlation, uncertainty, tests

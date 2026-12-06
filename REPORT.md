@@ -25,6 +25,10 @@ The aim was not to maximise accuracy, but to assess data quality, validate the m
 - **No observations were removed.** All decisions are recorded in a cleaning-decisions log (Part 1).
 - **Modelling preprocessing** (inside a scikit-learn pipeline, learned from training data only): median imputation for two missing numerical values; one-hot encoding for categorical predictors, grouping neighbourhoods with fewer than 10 training sales.
 
+![Figure 3: Sale price vs living area](figures/fig3_area_vs_price.png)
+
+*Figure 3. Sale price against above-ground living area for all 2,930 properties. Red points are the five properties above 4,000 sq ft; the three in the lower right are Partial sales far below the general trend.*
+
 ## 4. Exploratory and Statistical Findings
 
 - Prices are right-skewed (median $160,000; mean $180,796; middle 50% between $129,500 and $213,500).
@@ -73,6 +77,14 @@ Out-of-fold errors on the development set (overall MAPE 12.3%) show that reliabi
 - **Neighbourhood:** MAPE ranges from about 7% (e.g. CollgCr, Gilbert) to 20–24% (e.g. Edwards, StoneBr, IDOTRR).
 - **Error spread increases with price** (heteroscedasticity), so one overall error figure understates uncertainty for expensive properties.
 - **Influential observations:** removing two Partial sales (0.1% of the training data) changed the living-area coefficient by about 18% but changed prediction accuracy by less than 4%. The model is more reliable for **prediction** than for **interpreting individual coefficients**.
+
+![Figure 9: Prediction error by quality level](figures/fig9_error_by_quality.png)
+
+*Figure 9. Cross-validated mean absolute percentage error by overall quality. Errors are lowest for mid-quality properties and highest at both extremes (U-shape).*
+
+![Figure 7: Residuals vs predicted prices](figures/fig7_residuals_vs_predicted.png)
+
+*Figure 7. Residuals against predicted prices (validation set, multiple regression). The spread of errors widens as predicted price increases (heteroscedasticity).*
 
 **Scope:** the model is most reliable for typical properties (quality 5–7, about 1,000–2,000 sq ft; 57% of the data, MAPE ≈ 10%) and should be used with caution for very low- or high-quality properties, properties above about 3,000 sq ft, certain neighbourhoods, and non-standard sales.
 
