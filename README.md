@@ -38,7 +38,7 @@ To reproduce the analysis:
 2. Save it as `data/raw/ames.csv`.
 
 ## How to Run
-1. Install Python 3 with `pandas`, `numpy`, `scipy`, `matplotlib`, `scikit-learn` and `jupyter` (`sqlite3` is included with Python).
+1. Install Python 3 (tested with 3.14.7), then install the packages with `pip install -r requirements.txt` (`sqlite3` is included with Python; Jupyter or VS Code is needed to open the notebooks).
 2. Open `notebooks/01_dataset_audit.ipynb`.
 3. Select **Restart**, then **Run All**. The notebook should run from top to bottom without errors.
 
@@ -55,7 +55,8 @@ To reproduce the analysis:
     │   └── 04_validation_and_final_evaluation.ipynb  # Part 4: cross-validation, improvements, final test
     ├── .gitignore
     ├── README.md
-    └── REPORT.md                                     # final research report
+    ├── REPORT.md                                     # final research report
+    └── requirements.txt                              # package versions
 
 ## Week 1 Findings (Data Audit and Exploration)
 - **Loading error corrected:** default CSV settings turned 1,752 valid "None" values into missing values; correcting this reduced total missing cells from 15,749 to 13,997 (5.83%).

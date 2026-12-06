@@ -1,0 +1,7 @@
+# Python version used: 3.14.7
+# Install with: pip install -r requirements.txt
+pandas==3.0.6
+numpy==2.5.2
+scipy==1.18.1
+matplotlib==3.11.1
+scikit-learn==1.9.1
