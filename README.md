@@ -36,7 +36,7 @@ To reproduce the analysis:
 2. Save it as `data/raw/ames.csv`.
 
 ## How to Run
-1. Install Python 3 with `pandas`, `matplotlib` and `jupyter` (`sqlite3` is included with Python).
+1. Install Python 3 with `pandas`, `numpy`, `scipy`, `matplotlib`, `scikit-learn` and `jupyter` (`sqlite3` is included with Python).
 2. Open `notebooks/01_dataset_audit.ipynb`.
 3. Select **Restart**, then **Run All**. The notebook should run from top to bottom without errors.
 
@@ -48,7 +48,8 @@ To reproduce the analysis:
     ├── data/raw/                          # raw data (not tracked by Git)
     ├── notebooks/
     │   ├── 01_dataset_audit.ipynb         # Part 1: data audit, SQL and exploratory figures
-    │   └── 02_statistical_analysis.ipynb  # Part 2: statistics, correlation, uncertainty, tests
+    │   ├── 02_statistical_analysis.ipynb  # Part 2: statistics, correlation, uncertainty, tests
+    │   └── 03_regression_model.ipynb      # Part 3: baseline, linear regression, residuals, sensitivity
     ├── .gitignore
     └── README.md
 
@@ -69,12 +70,18 @@ To reproduce the analysis:
 - **Uncertainty:** average prices are estimated precisely, but individual prices vary widely, so individual predictions will be much less precise.
 - **Tests:** central air is associated with a much higher median price (confounded); no evidence of a price change after 2008.
 - **Eight predictors selected** for modelling, with documented reasons for inclusion and exclusion.
+## Week 3 Findings (Linear Regression)
+- **Data split:** 64% training, 16% validation, 20% test (held out until Part 4); random seed 42.
+- **Performance (validation set):** multiple regression with 8 predictors: MAE $19,288, R² 0.853, compared with a baseline MAE of $52,288.
+- **Confounding visible in coefficients:** living area $107 → $44 per sq ft once quality and location are included.
+- **Where the model deteriorates:** errors grow with price (heteroscedasticity); cheapest properties have the largest percentage errors; top-quality properties are under-predicted (non-linearity).
+- **Sensitivity:** two unusual properties (0.1% of training data) change the living-area coefficient by about 18% but barely change prediction accuracy.
 
 ## Current Progress
 - ✅ Week 1: data quality audit, SQL analysis, exploratory figures, cleaning-decisions log
 - ✅ Week 2: descriptive statistics, correlation, confounding, confidence intervals, hypothesis tests, predictor selection
-- ⏳ Week 3: baseline and linear regression
-- ⏳ Week 4: validation, error analysis and research report
+- ✅ Week 3: baseline, simple and multiple linear regression, residual analysis, sensitivity analysis
+- ⏳ Week 4: cross-validation, model improvements, final test evaluation and research report
 
 ## Technologies
-Python, Pandas, NumPy, SciPy, Matplotlib, SQLite, Jupyter, Git/GitHub. Scikit-learn planned for Weeks 3–4.
+Python, Pandas, NumPy, SciPy, Matplotlib, scikit-learn, SQLite, Jupyter, Git/GitHub.
