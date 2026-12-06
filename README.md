@@ -45,9 +45,10 @@ To reproduce the analysis:
 ## Repository Structure
 
     ames-housing-model-reliability/
-    ├── data/raw/                   # raw data (not tracked by Git)
+    ├── data/raw/                          # raw data (not tracked by Git)
     ├── notebooks/
-    │   └── 01_dataset_audit.ipynb  # Week 1: data audit, SQL and exploratory figures
+    │   ├── 01_dataset_audit.ipynb         # Part 1: data audit, SQL and exploratory figures
+    │   └── 02_statistical_analysis.ipynb  # Part 2: statistics, correlation, uncertainty, tests
     ├── .gitignore
     └── README.md
 
@@ -59,15 +60,21 @@ To reproduce the analysis:
 - **Strong associations** of price with overall quality, living area and neighbourhood; price spread increases at higher values.
 - **Five properties above 4,000 sq ft:** three Partial sales lie far below the price trend and noticeably change a simple fitted slope.
 - **Prices were broadly stable from 2006 to 2010.**
-- All cleaning decisions are recorded in the **Cleaning-Decisions Log** at the end of the notebook.
+- All cleaning decisions are recorded in the **Cleaning-Decisions Log** at the end of the Part 1 notebook.
+
+## Week 2 Findings (Statistical Analysis)
+- **Strongest associations with price:** overall quality (Spearman 0.81) and living area (0.72).
+- **Confounding:** the area–price association weakens, but remains positive, within the same quality level.
+- **Sensitivity:** three Partial sales (0.1% of the data) noticeably change the Pearson correlation between area and price.
+- **Uncertainty:** average prices are estimated precisely, but individual prices vary widely, so individual predictions will be much less precise.
+- **Tests:** central air is associated with a much higher median price (confounded); no evidence of a price change after 2008.
+- **Eight predictors selected** for modelling, with documented reasons for inclusion and exclusion.
 
 ## Current Progress
 - ✅ Week 1: data quality audit, SQL analysis, exploratory figures, cleaning-decisions log
-- ⏳ Week 2: descriptive and inferential statistics
+- ✅ Week 2: descriptive statistics, correlation, confounding, confidence intervals, hypothesis tests, predictor selection
 - ⏳ Week 3: baseline and linear regression
 - ⏳ Week 4: validation, error analysis and research report
 
 ## Technologies
-Python, Pandas, Matplotlib, SQLite, Jupyter, Git/GitHub. Scikit-learn planned for Weeks 3–4.
-
-  
+Python, Pandas, NumPy, SciPy, Matplotlib, SQLite, Jupyter, Git/GitHub. Scikit-learn planned for Weeks 3–4.
